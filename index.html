@@ -1,214 +1,1457 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LKPD Interaktif - MENDEL'S WORLD</title>
-<style>
-:root{--navy:#183b56;--teal:#2b7a78;--cream:#fffaf0;--gold:#f2c66d;--ink:#263238;--muted:#60717b;--line:#d8e1e5}
-*{box-sizing:border-box}body{margin:0;background:#edf3f5;color:var(--ink);font:16px/1.55 Arial,sans-serif}
-header{background:linear-gradient(120deg,#183b56,#2b7a78);color:white;padding:28px 18px;text-align:center}
-header h1{margin:0;font-size:clamp(25px,5vw,38px);letter-spacing:1px}header p{margin:7px 0 0;color:#e8f3f2}
-.toolbar{position:sticky;top:0;z-index:5;background:#fff;padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;box-shadow:0 2px 10px #183b561c}
-button{border:0;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer;background:var(--navy);color:#fff}
-button.secondary{background:#e5eff1;color:var(--navy)}button.gold{background:var(--gold);color:#382b12}
-main{max-width:980px;margin:24px auto;padding:0 14px}
-.page{background:white;border-radius:16px;padding:clamp(18px,4vw,34px);margin:0 0 22px;box-shadow:0 5px 20px #183b5610;border:1px solid #e6edef;page-break-inside:avoid}
-.page-tag{display:inline-block;background:#e6f1f0;color:#23615f;border-radius:30px;padding:4px 11px;font-size:12px;font-weight:bold;letter-spacing:.5px}
-h2{color:var(--navy);margin:12px 0 15px;font-size:25px}h3{color:var(--teal);margin:22px 0 8px;font-size:19px}
-p{margin:8px 0}.callout{background:#fff7e5;border-left:4px solid var(--gold);padding:12px 15px;border-radius:8px;margin:14px 0}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{display:block;font-weight:bold;color:#344b58;margin:10px 0 5px}
-input,textarea,select{width:100%;border:1px solid #cbd8de;border-radius:8px;padding:10px;font:inherit;background:#fff;color:var(--ink)}
-textarea{min-height:76px;resize:vertical}.small{font-size:13px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid #bdcbd1;padding:9px;text-align:center;vertical-align:middle}th{background:#e8f1f2;color:#183b56}td input{min-width:58px;padding:7px;text-align:center}
-.punnett{max-width:560px}.punnett td{height:54px}.punnett input{height:38px}
-.sequence{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{background:#eaf3f4;border-radius:20px;padding:7px 12px;font-weight:bold;color:#23545c}
-.kancing{display:inline-block;width:17px;height:17px;border-radius:50%;vertical-align:middle;margin-right:5px;border:1px solid #667}
-.black{background:#263238}.white{background:white}.yellow{background:#f4d35e}.green{background:#69b578}.footer{border-top:1px solid var(--line);margin-top:24px;padding-top:10px;color:#7a8b92;font-size:12px;display:flex;justify-content:space-between}
-@media(max-width:600px){.grid2{grid-template-columns:1fr}table{font-size:12px}th,td{padding:6px}}
-@media print{body{background:white}.toolbar{display:none}main{margin:0;max-width:none;padding:0}.page{box-shadow:none;border:0;border-radius:0;margin:0;padding:16mm 13mm;break-after:page}.page:last-child{break-after:auto}input,textarea,select{border:1px solid #999;background:transparent;color:#000}textarea{min-height:55px}.page-tag{border:1px solid #aaa;background:white;color:#000}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD Digital Interaktif - Pewarisan Sifat dan Hukum Mendel</title>
+  <style>
+    :root {
+      --primary-green: #6ea84f;
+      --dark-green: #4a7c2e;
+      --light-green: #e9f5e0;
+      --soft-green: #c8e6b5;
+      --yellow-accent: #f9d85e;
+      --orange-accent: #f4a940;
+      --text-dark: #2c3e1f;
+      --white: #ffffff;
+      --box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #dce8d2;
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      background: var(--white);
+      padding: 12px 18px;
+      border-radius: 50px;
+      box-shadow: var(--box-shadow);
+      margin-bottom: 20px;
+      border: 2px solid var(--soft-green);
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .toolbar button {
+      background: var(--primary-green);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .toolbar button:hover {
+      background: var(--dark-green);
+      transform: translateY(-2px);
+    }
+
+    .toolbar button:active {
+      transform: translateY(0);
+    }
+
+    .toolbar button.secondary {
+      background: var(--yellow-accent);
+      color: var(--text-dark);
+    }
+
+    .toolbar button.secondary:hover {
+      background: var(--orange-accent);
+    }
+
+    .toolbar button.outline {
+      background: transparent;
+      border: 2px solid var(--primary-green);
+      color: var(--primary-green);
+    }
+
+    .toolbar button.outline:hover {
+      background: var(--light-green);
+    }
+
+    /* Container utama */
+    .lkpd-container {
+      width: 100%;
+      max-width: 960px;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    /* Halaman / Section */
+    .page-section {
+      padding: 28px 24px;
+      border-bottom: 3px dashed var(--soft-green);
+    }
+
+    .page-section:last-child {
+      border-bottom: none;
+    }
+
+    /* Header / Cover */
+    .cover-header {
+      background: linear-gradient(135deg, #a8d5a2, #6ea84f);
+      padding: 36px 24px;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .cover-header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+      margin-bottom: 8px;
+    }
+
+    .cover-header .subtitle {
+      font-size: 1.2rem;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    .cover-illustration {
+      background: #e8f4e0;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--soft-green);
+    }
+
+    .cover-illustration img {
+      max-width: 100%;
+      height: auto;
+      max-height: 300px;
+      border-radius: 12px;
+    }
+
+    .cover-illustration .placeholder-illustration {
+      background: linear-gradient(135deg, #d4e8c8, #b8d9a5);
+      padding: 40px 20px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      color: var(--dark-green);
+      font-weight: 500;
+      border: 2px dashed var(--primary-green);
+    }
+
+    /* Identitas Kelompok */
+    .identity-box {
+      background: var(--light-green);
+      padding: 24px;
+      border-radius: 20px;
+      margin: 24px 0;
+      border: 2px solid var(--soft-green);
+    }
+
+    .identity-box h3 {
+      text-align: center;
+      margin-bottom: 18px;
+      color: var(--dark-green);
+      font-size: 1.3rem;
+    }
+
+    .identity-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .identity-row label {
+      font-weight: 600;
+      min-width: 140px;
+      color: var(--text-dark);
+    }
+
+    .identity-row input {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 14px;
+      border: 2px solid var(--soft-green);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: var(--white);
+      transition: border 0.2s;
+    }
+
+    .identity-row input:focus {
+      outline: none;
+      border-color: var(--primary-green);
+      box-shadow: 0 0 0 3px rgba(110, 168, 79, 0.2);
+    }
+
+    .anggota-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .anggota-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .anggota-item span {
+      font-weight: 600;
+      min-width: 30px;
+    }
+
+    .anggota-item input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 2px solid var(--soft-green);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: var(--white);
+    }
+
+    /* Judul kegiatan */
+    .section-title {
+      background: var(--primary-green);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: inline-block;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title.yellow {
+      background: var(--yellow-accent);
+      color: var(--text-dark);
+    }
+
+    .section-title.orange {
+      background: var(--orange-accent);
+      color: white;
+    }
+
+    /* Petunjuk */
+    .petunjuk-list {
+      background: var(--light-green);
+      padding: 20px 24px;
+      border-radius: 16px;
+      border-left: 6px solid var(--primary-green);
+      margin-bottom: 20px;
+    }
+
+    .petunjuk-list ol {
+      padding-left: 24px;
+    }
+
+    .petunjuk-list li {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    /* Tujuan */
+    .tujuan-box {
+      background: #fff9e6;
+      border: 2px solid var(--yellow-accent);
+      padding: 20px 24px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    .tujuan-box h4 {
+      color: var(--dark-green);
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+
+    .tujuan-box ol {
+      padding-left: 24px;
+    }
+
+    .tujuan-box li {
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+    }
+
+    /* Area jawaban */
+    .answer-box {
+      width: 100%;
+      min-height: 100px;
+      padding: 14px;
+      border: 2px solid var(--soft-green);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--white);
+      resize: vertical;
+      transition: border 0.2s, box-shadow 0.2s;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+
+    .answer-box:focus {
+      outline: none;
+      border-color: var(--primary-green);
+      box-shadow: 0 0 0 3px rgba(110, 168, 79, 0.2);
+    }
+
+    .answer-box.small {
+      min-height: 60px;
+    }
+
+    .answer-box.tiny {
+      min-height: 42px;
+    }
+
+    .answer-line {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid var(--soft-green);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--white);
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+
+    .answer-line:focus {
+      outline: none;
+      border-color: var(--primary-green);
+      box-shadow: 0 0 0 3px rgba(110, 168, 79, 0.2);
+    }
+
+    /* Pertanyaan */
+    .question-block {
+      background: #f6fbf2;
+      padding: 18px 20px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      border: 1px solid var(--soft-green);
+    }
+
+    .question-block .q-label {
+      font-weight: 700;
+      color: var(--dark-green);
+      margin-bottom: 8px;
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .question-block .q-number {
+      display: inline-block;
+      background: var(--primary-green);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 28px;
+      font-weight: 700;
+      margin-right: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* Ilustrasi */
+    .ilustrasi-box {
+      background: #f0f8ea;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      margin: 16px 0;
+      border: 2px dashed var(--soft-green);
+    }
+
+    .ilustrasi-box img {
+      max-width: 100%;
+      height: auto;
+      max-height: 280px;
+      border-radius: 12px;
+    }
+
+    .ilustrasi-caption {
+      font-size: 0.95rem;
+      color: #555;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    /* Tabel */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 12px;
+      border: 2px solid var(--soft-green);
+      background: var(--white);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      min-width: 500px;
+    }
+
+    table th {
+      background: var(--primary-green);
+      color: white;
+      padding: 12px 10px;
+      text-align: center;
+      font-weight: 700;
+      border: 1px solid var(--dark-green);
+    }
+
+    table td {
+      padding: 8px 10px;
+      border: 1px solid #c5dbb5;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table td input,
+    table td textarea {
+      width: 100%;
+      border: none;
+      padding: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: transparent;
+      text-align: center;
+      resize: none;
+      min-height: 36px;
+    }
+
+    table td input:focus,
+    table td textarea:focus {
+      outline: 2px solid var(--primary-green);
+      border-radius: 6px;
+      background: #fafff7;
+    }
+
+    table tr:nth-child(even) {
+      background: #f7fcf4;
+    }
+
+    table tr:hover {
+      background: #eef8e8;
+    }
+
+    .table-green-header th {
+      background: #5c9c3a;
+    }
+
+    .punnett-table th {
+      background: #8bc34a;
+      min-width: 80px;
+    }
+
+    .punnett-table td {
+      height: 64px;
+      min-width: 80px;
+    }
+
+    .punnett-table td input {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark-green);
+    }
+
+    /* Simulasi kancing */
+    .simulasi-info {
+      background: #fff3e0;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border-left: 5px solid var(--orange-accent);
+      margin: 14px 0;
+    }
+
+    .simulasi-info h4 {
+      color: #b36200;
+      margin-bottom: 8px;
+    }
+
+    .simulasi-info ul {
+      padding-left: 22px;
+    }
+
+    .simulasi-info li {
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .contoh-box {
+      background: #e8f5e9;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px dashed var(--primary-green);
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    /* Tombol dalam kegiatan */
+    .btn-activity {
+      display: inline-block;
+      background: var(--primary-green);
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin: 8px 4px;
+      font-size: 0.95rem;
+    }
+
+    .btn-activity:hover {
+      background: var(--dark-green);
+      transform: translateY(-2px);
+    }
+
+    /* Responsif */
+    @media (max-width: 600px) {
+      body {
+        padding: 8px;
+      }
+
+      .cover-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .cover-header .subtitle {
+        font-size: 1rem;
+      }
+
+      .page-section {
+        padding: 18px 14px;
+      }
+
+      .toolbar {
+        padding: 10px 12px;
+        gap: 6px;
+      }
+
+      .toolbar button {
+        padding: 8px 14px;
+        font-size: 0.82rem;
+      }
+
+      .identity-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .identity-row label {
+        min-width: auto;
+      }
+
+      table {
+        font-size: 0.82rem;
+        min-width: 420px;
+      }
+
+      table th,
+      table td {
+        padding: 6px 4px;
+      }
+
+      .section-title {
+        font-size: 1.05rem;
+        padding: 10px 16px;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .lkpd-container {
+        box-shadow: none;
+        max-width: 100%;
+        border-radius: 0;
+      }
+
+      .page-section {
+        page-break-inside: avoid;
+        border-bottom: 2px solid #ccc;
+      }
+
+      .cover-header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .section-title,
+      .identity-box,
+      .petunjuk-list,
+      .tujuan-box,
+      .question-block,
+      .simulasi-info,
+      .contoh-box,
+      table th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      input,
+      textarea {
+        border: 1px solid #999 !important;
+        background: #fafafa !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .answer-box,
+      .answer-line {
+        border: 1px solid #999 !important;
+        min-height: 60px;
+      }
+
+      .btn-activity {
+        display: none !important;
+      }
+
+      .ilustrasi-box {
+        border: 1px solid #ccc;
+      }
+    }
+
+    /* Badge nomor */
+    .badge-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-green);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-row .step-content {
+      flex: 1;
+    }
+
+    /* Placeholder illustration untuk gambar yang tidak tersedia */
+    .img-placeholder {
+      background: linear-gradient(135deg, #e0f0d5, #c5e0b0);
+      padding: 30px 20px;
+      border-radius: 14px;
+      text-align: center;
+      color: var(--dark-green);
+      font-weight: 600;
+      font-size: 1rem;
+      border: 2px dashed var(--primary-green);
+      margin: 10px 0;
+    }
+
+    .img-placeholder .emoji {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    /* Kesimpulan */
+    .kesimpulan-box {
+      background: #fffde7;
+      border: 2px solid var(--yellow-accent);
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 16px;
+    }
+
+    .kesimpulan-box h4 {
+      color: var(--dark-green);
+      margin-bottom: 10px;
+    }
+
+    /* Feedback toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--dark-green);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transition: all 0.35s ease;
+      z-index: 999;
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* File input hidden */
+    #fileInput {
+      display: none;
+    }
+
+    /* Penanda halaman */
+    .page-number {
+      text-align: right;
+      font-weight: 700;
+      color: var(--primary-green);
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    /* Tabel pengamatan scroll di HP */
+    .table-scroll-hint {
+      font-size: 0.8rem;
+      color: #888;
+      text-align: center;
+      margin-bottom: 6px;
+      font-style: italic;
+    }
+  </style>
 </head>
 <body>
-<header>
-  <h1>MENDEL'S WORLD</h1>
-  <p>Lembar Kerja Peserta Didik Interaktif · Hukum Mendel dan Pewarisan Sifat</p>
-</header>
-<nav class="toolbar">
-  <button onclick="saveAnswers()">Simpan Isian</button>
-  <button class="secondary" onclick="loadAnswers()">Buka Isian</button>
-  <button class="gold" onclick="window.print()">Cetak / Simpan PDF</button>
-  <button class="secondary" onclick="clearAnswers()">Hapus Isian</button>
-</nav>
-<main>
-<section class="page">
-<span class="page-tag">HALAMAN 1 · IDENTITAS</span>
-<h2>LKPD Interaktif: MENDEL'S WORLD</h2>
-<p><b>Materi:</b> Hukum Mendel dan Pewarisan Sifat</p>
-<p><b>Fase/Kelas:</b> D / IX SMP</p>
-<div class="grid2">
-<div><label>Nama lengkap</label><input data-save placeholder="Tuliskan nama"></div>
-<div><label>Kelas</label><input data-save placeholder="Contoh: IX-A"></div>
-<div><label>Kelompok</label><input data-save placeholder="Nomor/nama kelompok"></div>
-<div><label>Tanggal pengerjaan</label><input data-save type="date"></div>
-</div>
-<div class="callout"><b>Petunjuk pengerjaan</b><br>1. Bacalah setiap instruksi dengan teliti.<br>2. Kerjakan aktivitas secara berurutan bersama kelompok.<br>3. Tuliskan jawaban pada kolom yang tersedia.<br>4. Setelah selesai, tekan <b>Simpan Isian</b>, kemudian pilih <b>Cetak / Simpan PDF</b> untuk mengumpulkan hasil pekerjaan.</div>
-<div class="footer"><span>MENDEL'S WORLD</span><span>1</span></div>
-</section>
 
-<section class="page">
-<span class="page-tag">HALAMAN 2 · ORIENTASI</span><h2>Mengapa keturunan memiliki sifat yang mirip dengan induknya?</h2>
-<p>Perhatikan persamaan dan perbedaan ciri yang dapat ditemukan pada anggota keluarga atau pada hewan dan tumbuhan di sekitar kita. Sifat tertentu dapat diwariskan dari induk kepada keturunannya melalui materi genetik.</p>
-<div class="callout"><b>Ayo amati!</b><br>Bayangkan dua kelinci dengan warna bulu berbeda, yaitu kelinci berbulu hitam dan kelinci berbulu putih. Jika keduanya disilangkan, apakah seluruh anaknya akan memiliki warna bulu yang sama?</div>
-<label>1. Tuliskan dua hal yang kamu amati dari permasalahan tersebut.</label><textarea data-save></textarea>
-<label>2. Menurutmu, apakah sifat warna bulu dapat diwariskan dari induk kepada keturunannya? Jelaskan.</label><textarea data-save></textarea>
-<div class="footer"><span>MENDEL'S WORLD</span><span>2</span></div>
-</section>
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button onclick="simpanIsian()" title="Simpan semua jawaban ke perangkat">
+      💾 Simpan Isian
+    </button>
+    <button onclick="bukaIsian()" class="secondary" title="Buka kembali jawaban yang tersimpan">
+      📂 Buka Isian
+    </button>
+    <button onclick="cetakPDF()" class="outline" title="Cetak atau simpan sebagai PDF">
+      🖨️ Cetak / Simpan PDF
+    </button>
+    <input type="file" id="fileInput" accept=".json">
+  </div>
 
-<section class="page">
-<span class="page-tag">HALAMAN 3 · MERUMUSKAN MASALAH</span><h2>Merumuskan Masalah dan Hipotesis</h2>
-<p>Berdasarkan pengamatan pada halaman sebelumnya, rumuskan pertanyaan yang akan dijawab melalui kegiatan ini.</p>
-<label>Rumusan masalah</label><textarea data-save placeholder="Tuliskan pertanyaan yang ingin kamu selidiki..."></textarea>
-<label>Hipotesis / dugaan sementara</label><textarea data-save placeholder="Tuliskan dugaan jawabanmu beserta alasannya..."></textarea>
-<div class="callout">Ingat! Hipotesis merupakan dugaan sementara yang perlu diperiksa melalui kegiatan dan analisis.</div>
-<div class="footer"><span>MENDEL'S WORLD</span><span>3</span></div>
-</section>
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
 
-<section class="page">
-<span class="page-tag">HALAMAN 4 · KONSEP PENTING</span><h2>Mengenal Istilah Genetika</h2>
-<p>Gunakan pemahamanmu tentang istilah berikut untuk menyelesaikan kegiatan persilangan.</p>
-<table><tr><th>Istilah</th><th>Makna</th></tr>
-<tr><td>Gen</td><td>Bagian DNA yang membawa informasi untuk suatu sifat.</td></tr>
-<tr><td>Alel</td><td>Bentuk alternatif dari suatu gen.</td></tr>
-<tr><td>Genotipe</td><td>Susunan pasangan alel suatu individu.</td></tr>
-<tr><td>Fenotipe</td><td>Sifat yang tampak atau dapat diamati.</td></tr>
-<tr><td>Dominan</td><td>Alel yang terekspresi pada kondisi heterozigot.</td></tr>
-<tr><td>Resesif</td><td>Alel yang terekspresi jika tidak terdapat alel dominan.</td></tr>
-<tr><td>Gamet</td><td>Sel kelamin yang membawa satu alel dari setiap gen.</td></tr></table>
-<label>Pilih satu istilah yang masih membingungkan, lalu jelaskan bagian yang belum kamu pahami.</label><textarea data-save></textarea>
-<div class="footer"><span>MENDEL'S WORLD</span><span>4</span></div>
-</section>
+  <!-- Kontainer LKPD -->
+  <div class="lkpd-container" id="lkpdContainer">
 
-<section class="page">
-<span class="page-tag">HALAMAN 5 · AKTIVITAS 1</span><h2>Aktivitas 1 — Persilangan Monohibrid</h2>
-<p>Persilangan monohibrid adalah persilangan yang memperhatikan satu sifat beda. Pada kegiatan ini, kita mengamati pewarisan sifat warna bulu kelinci.</p>
-<div class="callout"><b>Informasi persilangan</b><br>B = bulu hitam (dominan)<br>b = bulu putih (resesif)<br>Induk yang disilangkan: kelinci hitam heterozigot (Bb) × kelinci hitam heterozigot (Bb).</div>
-<h3>A. Tentukan gamet induk</h3>
-<table><tr><th>Induk</th><th>Genotipe</th><th>Gamet yang dihasilkan</th></tr>
-<tr><td>Induk 1</td><td>Bb</td><td><input data-save placeholder="..."></td></tr>
-<tr><td>Induk 2</td><td>Bb</td><td><input data-save placeholder="..."></td></tr></table>
-<h3>B. Lengkapi diagram Punnett</h3>
-<p>Masukkan gamet dari masing-masing induk pada bagian atas dan sisi kiri, kemudian lengkapi hasil persilangannya.</p>
-<table class="punnett"><tr><th>×</th><th><input data-save placeholder="Gamet 1"></th><th><input data-save placeholder="Gamet 2"></th></tr>
-<tr><th><input data-save placeholder="Gamet"></th><td><input data-save aria-label="Hasil persilangan 1"></td><td><input data-save aria-label="Hasil persilangan 2"></td></tr>
-<tr><th><input data-save placeholder="Gamet"></th><td><input data-save aria-label="Hasil persilangan 3"></td><td><input data-save aria-label="Hasil persilangan 4"></td></tr></table>
-<label>C. Tuliskan perbandingan genotipe keturunannya.</label><textarea data-save></textarea>
-<label>D. Tuliskan perbandingan fenotipe keturunannya.</label><textarea data-save></textarea>
-<div class="footer"><span>MENDEL'S WORLD</span><span>5</span></div>
-</section>
+    <!-- ================= HALAMAN 1: COVER ================= -->
+    <div class="cover-header">
+      <h1>LKPD</h1>
+      <div class="subtitle">PEWARISAN SIFAT DAN HUKUM MENDEL</div>
+    </div>
 
-<section class="page">
-<span class="page-tag">HALAMAN 6 · ANALISIS MONOHIBRID</span><h2>Menganalisis Hasil Persilangan</h2>
-<p>Gunakan hasil diagram Punnett pada Aktivitas 1 untuk menjawab pertanyaan berikut.</p>
-<label>1. Berapa kemungkinan keturunan yang memiliki bulu hitam?</label><input data-save>
-<label>2. Berapa kemungkinan keturunan yang memiliki bulu putih?</label><input data-save>
-<label>3. Mengapa kelinci dengan genotipe Bb memiliki bulu hitam?</label><textarea data-save></textarea>
-<label>4. Tuliskan rasio fenotipe hasil persilangan Bb × Bb.</label><input data-save>
-<div class="footer"><span>MENDEL'S WORLD</span><span>6</span></div>
-</section>
+    <div class="cover-illustration">
+      <div class="img-placeholder">
+        <span class="emoji">🌱🔍👧👦</span>
+        Ilustrasi: Anak-anak mengamati tanaman kacang ercis di alam
+      </div>
+    </div>
 
-<section class="page">
-<span class="page-tag">HALAMAN 7 · AKTIVITAS 2</span><h2>Aktivitas 2 — Simulasi Pewarisan Sifat</h2>
-<p>Lakukan simulasi penggabungan alel menggunakan kancing atau benda kecil dua warna yang telah disiapkan. Simulasi dilakukan untuk membantu memahami bahwa setiap gamet membawa satu alel.</p>
-<h3>A. Alat dan bahan</h3>
-<table><tr><th>No.</th><th>Alat/bahan</th><th>Jumlah</th></tr>
-<tr><td>1</td><td>Kancing dua warna</td><td><input data-save placeholder="..."></td></tr>
-<tr><td>2</td><td>Wadah kecil</td><td><input data-save placeholder="..."></td></tr>
-<tr><td>3</td><td>Lembar pencatatan</td><td><input data-save placeholder="..."></td></tr></table>
-<h3>B. Keterangan warna kancing</h3>
-<table><tr><th>Warna kancing</th><th>Simbol alel</th><th>Keterangan</th></tr>
-<tr><td><span class="kancing black"></span>Hitam</td><td><input data-save placeholder="..."></td><td><input data-save placeholder="..."></td></tr>
-<tr><td><span class="kancing white"></span>Putih</td><td><input data-save placeholder="..."></td><td><input data-save placeholder="..."></td></tr></table>
-<div class="callout">Catat terlebih dahulu kesepakatan kelompok tentang arti setiap warna kancing. Gunakan aturan warna yang sama selama simulasi.</div>
-<div class="footer"><span>MENDEL'S WORLD</span><span>7</span></div>
-</section>
+    <div class="page-section">
+      <div class="identity-box">
+        <h3>📋 Identitas Kelompok</h3>
+        <div class="identity-row">
+          <label>Nama Kelompok :</label>
+          <input type="text" class="save-field" data-key="nama_kelompok" placeholder="Tulis nama kelompok...">
+        </div>
+        <div class="identity-row">
+          <label>Kelas :</label>
+          <input type="text" class="save-field" data-key="kelas" placeholder="Tulis kelas...">
+        </div>
+        <div class="identity-row" style="align-items: flex-start;">
+          <label style="margin-top: 10px;">Anggota Kelompok :</label>
+          <div class="anggota-list" style="flex:1;">
+            <div class="anggota-item"><span>1.</span><input type="text" class="save-field" data-key="anggota1" placeholder="Nama anggota 1"></div>
+            <div class="anggota-item"><span>2.</span><input type="text" class="save-field" data-key="anggota2" placeholder="Nama anggota 2"></div>
+            <div class="anggota-item"><span>3.</span><input type="text" class="save-field" data-key="anggota3" placeholder="Nama anggota 3"></div>
+            <div class="anggota-item"><span>4.</span><input type="text" class="save-field" data-key="anggota4" placeholder="Nama anggota 4"></div>
+            <div class="anggota-item"><span>5.</span><input type="text" class="save-field" data-key="anggota5" placeholder="Nama anggota 5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-<section class="page">
-<span class="page-tag">HALAMAN 8 · HASIL PENGAMATAN</span><h2>Tabel Hasil Simulasi</h2>
-<p>Lakukan pengambilan pasangan kancing sebanyak <b>20 kali</b>. Setiap kali memperoleh satu pasangan, catat kombinasi alel atau genotipe yang terbentuk.</p>
-<table><thead><tr><th>Percobaan</th><th>Kancing/alel 1</th><th>Kancing/alel 2</th><th>Genotipe</th><th>Fenotipe</th></tr></thead><tbody id="trialRows"></tbody></table>
-<label>Rekapitulasi hasil simulasi</label>
-<table><tr><th>Genotipe</th><th>Jumlah kemunculan</th></tr><tr><td>BB</td><td><input data-save></td></tr><tr><td>Bb</td><td><input data-save></td></tr><tr><td>bb</td><td><input data-save></td></tr></table>
-<label>Apakah hasil simulasi sama persis dengan perbandingan teori? Jelaskan.</label><textarea data-save></textarea>
-<div class="footer"><span>MENDEL'S WORLD</span><span>8</span></div>
-</section>
+    <!-- ================= HALAMAN 2: PETUNJUK & TUJUAN ================= -->
+    <div class="page-section">
+      <div class="section-title">📖 Petunjuk Pengerjaan</div>
+      <div class="petunjuk-list">
+        <ol>
+          <li>Bacalah setiap petunjuk kegiatan dengan cermat.</li>
+          <li>Kerjakan LKPD secara berkelompok dengan anggota yang telah ditentukan.</li>
+          <li>Gunakan flipbook interaktif MENDEL'S WORLD sebagai sumber belajar.</li>
+          <li>Lakukan diskusi bersama anggota kelompok untuk menyelesaikan setiap aktivitas.</li>
+          <li>Siapkan alat dan bahan yang diperlukan untuk simulasi persilangan.</li>
+          <li>Tuliskan hasil pengamatan dan diskusi pada tempat yang telah disediakan.</li>
+          <li>Presentasikan hasil pekerjaan kelompok sesuai arahan guru.</li>
+        </ol>
+      </div>
 
-<section class="page">
-<span class="page-tag">HALAMAN 9 · KONSEP HUKUM MENDEL II</span><h2>Persilangan Dihibrid</h2>
-<p>Persilangan dihibrid memperhatikan dua sifat beda sekaligus. Pada contoh berikut, sifat yang diamati adalah bentuk dan warna biji ercis.</p>
-<div class="callout"><b>Informasi alel</b><br>R = biji bulat (dominan), r = biji keriput (resesif)<br>Y = biji kuning (dominan), y = biji hijau (resesif)<br>Persilangan: RrYy × RrYy.</div>
-<h3>Tentukan kemungkinan gamet</h3>
-<p>Setiap gamet membawa satu alel dari gen bentuk dan satu alel dari gen warna.</p>
-<div class="grid2">
-<div><label>Gamet induk 1</label><input data-save placeholder="Contoh: ..."></div>
-<div><label>Gamet induk 2</label><input data-save placeholder="Contoh: ..."></div>
-</div>
-<label>Bagaimana cara menentukan kombinasi gamet dari genotipe RrYy?</label><textarea data-save></textarea>
-<div class="footer"><span>MENDEL'S WORLD</span><span>9</span></div>
-</section>
+      <div class="section-title" style="background: #5c9c3a;">🎯 Capaian Pembelajaran</div>
+      <div class="tujuan-box" style="background: #f0f8ea; border-color: var(--primary-green);">
+        <p style="font-size: 0.98rem;">Pada akhir Fase D, peserta didik mampu memahami konsep pewarisan sifat pada makhluk hidup, meliputi peran gen, DNA, kromosom, dan alel dalam penurunan sifat dari induk kepada keturunannya, serta memahami prinsip pewarisan sifat berdasarkan Hukum I Mendel (segregasi) dan Hukum II Mendel (asortasi bebas).</p>
+      </div>
 
-<section class="page">
-<span class="page-tag">HALAMAN 10 · DIAGRAM PUNNETT DIHIBRID</span><h2>Lengkapi Tabel Persilangan Dihibrid</h2>
-<p>Masukkan empat jenis gamet pada baris atas dan kolom kiri. Selanjutnya, lengkapi seluruh kombinasi genotipe keturunannya.</p>
-<table class="punnett"><thead><tr><th>×</th><th><input data-save placeholder="Gamet 1"></th><th><input data-save placeholder="Gamet 2"></th><th><input data-save placeholder="Gamet 3"></th><th><input data-save placeholder="Gamet 4"></th></tr></thead><tbody id="dihybridRows"></tbody></table>
-<label>Berapa banyak kotak kombinasi yang terbentuk?</label><input data-save>
-<div class="footer"><span>MENDEL'S WORLD</span><span>10</span></div>
-</section>
+      <div class="section-title" style="background: #f4a940; color: white;">🎯 Tujuan Pembelajaran</div>
+      <div class="tujuan-box">
+        <ol>
+          <li>Peserta didik mampu mengidentifikasi konsep dasar genetika yang meliputi pengertian genetika, DNA, gen, kromosom, alel, genotipe, fenotipe, homozigot, dan heterozigot dengan ketepatan minimal 80%.</li>
+          <li>Peserta didik mampu menjelaskan prinsip Hukum I Mendel (Hukum Segregasi) dan Hukum II Mendel (Hukum Asortasi Bebas) berdasarkan hasil pengamatan materi dan contoh persilangan dengan ketepatan minimal 80%.</li>
+          <li>Peserta didik mampu menerapkan diagram Punnett untuk menyelesaikan permasalahan persilangan monohibrid dan dihibrid melalui pengerjaan LKPD dengan ketepatan minimal 80%.</li>
+          <li>Peserta didik mampu menganalisis hasil persilangan monohibrid dan dihibrid untuk menentukan serta membandingkan rasio genotipe dan fenotipe keturunannya berdasarkan hasil pengerjaan diagram Punnett pada LKPD dengan ketepatan minimal 80%.</li>
+        </ol>
+      </div>
+    </div>
 
-<section class="page">
-<span class="page-tag">HALAMAN 11 · ANALISIS DIHIBRID</span><h2>Menganalisis Keturunan Dihibrid</h2>
-<p>Berdasarkan tabel Punnett yang telah kamu lengkapi, kelompokkan keturunan berdasarkan fenotipenya.</p>
-<table><tr><th>Fenotipe keturunan</th><th>Jumlah kotak</th></tr>
-<tr><td>Bulat kuning</td><td><input data-save></td></tr>
-<tr><td>Bulat hijau</td><td><input data-save></td></tr>
-<tr><td>Keriput kuning</td><td><input data-save></td></tr>
-<tr><td>Keriput hijau</td><td><input data-save></td></tr></table>
-<label>1. Tuliskan rasio fenotipe hasil persilangan RrYy × RrYy.</label><textarea data-save></textarea>
-<label>2. Mengapa dua sifat dapat diwariskan secara bersamaan?</label><textarea data-save></textarea>
-<div class="footer"><span>MENDEL'S WORLD</span><span>11</span></div>
-</section>
+    <!-- ================= HALAMAN 3: KEGIATAN PEMBELAJARAN ================= -->
+    <div class="page-section" style="text-align: center; background: var(--light-green);">
+      <h2 style="color: var(--dark-green); font-size: 1.6rem;">Kegiatan Pembelajaran</h2>
+    </div>
 
-<section class="page">
-<span class="page-tag">HALAMAN 12 · VERIFIKASI DAN KESIMPULAN</span><h2>Menguji Pemahaman</h2>
-<label>1. Apa perbedaan persilangan monohibrid dan dihibrid?</label><textarea data-save></textarea>
-<label>2. Jelaskan Hukum I Mendel dengan bahasamu sendiri.</label><textarea data-save></textarea>
-<label>3. Jelaskan Hukum II Mendel dengan bahasamu sendiri.</label><textarea data-save></textarea>
-<h3>Kesimpulan</h3>
-<p>Buatlah kesimpulan berdasarkan hasil Aktivitas 1 dan Aktivitas 2.</p>
-<textarea data-save placeholder="Tuliskan kesimpulan kelompok..."></textarea>
-<div class="footer"><span>MENDEL'S WORLD</span><span>12</span></div>
-</section>
+    <!-- ================= HALAMAN 4: KEGIATAN 1 STIMULATION ================= -->
+    <div class="page-section">
+      <div class="section-title">🔬 KEGIATAN 1 — STIMULATION</div>
+      <h3 style="color: var(--dark-green); margin-bottom: 12px;">Ayo Amati!</h3>
+      <p>Perhatikan ilustrasi tanaman kacang ercis berikut!</p>
 
-<section class="page">
-<span class="page-tag">HALAMAN 13 · REFLEKSI</span><h2>Refleksi Pembelajaran</h2>
-<label>1. Hal baru apa yang kamu pelajari hari ini?</label><textarea data-save></textarea>
-<label>2. Aktivitas apa yang paling membantumu memahami pewarisan sifat? Mengapa?</label><textarea data-save></textarea>
-<label>3. Bagian mana yang masih terasa sulit?</label><textarea data-save></textarea>
-<label>4. Bagaimana kontribusimu dalam kegiatan kelompok?</label><textarea data-save></textarea>
-<div class="callout"><b>Kerja bagus!</b><br>Kamu telah menyelesaikan petualangan belajar di MENDEL'S WORLD. Periksa kembali jawabanmu sebelum menyimpan dan mengumpulkan LKPD.</div>
-<div class="footer"><span>MENDEL'S WORLD</span><span>13</span></div>
-</section>
-</main>
-<script>
-const trialBody=document.getElementById('trialRows');
-for(let i=1;i<=20;i++){const tr=document.createElement('tr');tr.innerHTML=`<td>${i}</td><td><input data-save aria-label="Percobaan ${i} alel 1"></td><td><input data-save aria-label="Percobaan ${i} alel 2"></td><td><input data-save aria-label="Percobaan ${i} genotipe"></td><td><input data-save aria-label="Percobaan ${i} fenotipe"></td>`;trialBody.appendChild(tr);}
-const di=document.getElementById('dihybridRows');
-for(let r=0;r<4;r++){const tr=document.createElement('tr');let cells=`<th><input data-save placeholder="Gamet ${r+1}"></th>`;for(let c=0;c<4;c++)cells+='<td><input data-save aria-label="Kotak Punnett dihibrid"></td>';tr.innerHTML=cells;di.appendChild(tr);}
-function allFields(){return [...document.querySelectorAll('[data-save]')];}
-function saveAnswers(){const data=allFields().map(el=>el.value);try{localStorage.setItem('mendelsWorldLKPD',JSON.stringify(data));alert('Isian berhasil disimpan pada perangkat ini.');}catch(e){alert('Penyimpanan tidak tersedia pada browser ini. Silakan cetak sebagai PDF.');}}
-function loadAnswers(){try{const raw=localStorage.getItem('mendelsWorldLKPD');if(!raw){alert('Belum ada isian yang tersimpan pada perangkat ini.');return;}const data=JSON.parse(raw);allFields().forEach((el,i)=>{if(data[i]!==undefined)el.value=data[i];});alert('Isian berhasil dibuka.');}catch(e){alert('Isian tidak dapat dibuka.');}}
-function clearAnswers(){if(confirm('Hapus semua jawaban pada halaman ini?')){allFields().forEach(el=>el.value='');localStorage.removeItem('mendelsWorldLKPD');}}
-</script>
+      <div class="ilustrasi-box">
+        <div class="img-placeholder">
+          <span class="emoji">🌿🫛</span>
+          <strong>Tanaman Kacang Ercis (Pisum sativum)</strong><br>
+          <span style="font-size: 0.9rem; font-weight: 400;">Biji Bulat Kuning | Biji Keriput Kuning | Biji Bulat Hijau | Biji Keriput Hijau</span>
+        </div>
+      </div>
+
+      <p>Tanaman kacang ercis memiliki karakteristik yang berbeda-beda. Perbedaan tersebut dapat diamati melalui bentuk dan warna bijinya.</p>
+
+      <div class="question-block">
+        <span class="q-label"><span class="q-number">1</span> Apa saja perbedaan karakteristik yang terlihat pada tanaman kacang ercis tersebut?</span>
+        <textarea class="answer-box save-field" data-key="keg1_q1" placeholder="Tulis jawaban kelompokmu di sini..."></textarea>
+      </div>
+
+      <div class="question-block">
+        <span class="q-label"><span class="q-number">2</span> Menurut kelompokmu, bagaimana sifat-sifat tersebut dapat diwariskan kepada keturunannya?</span>
+        <textarea class="answer-box save-field" data-key="keg1_q2" placeholder="Tulis jawaban kelompokmu di sini..."></textarea>
+      </div>
+    </div>
+
+    <!-- ================= HALAMAN 5: AYO RUMUSKAN MASALAH ================= -->
+    <div class="page-section">
+      <div class="section-title yellow">❓ Ayo Rumuskan Masalah!</div>
+      <p>Berdasarkan fenomena yang telah diamati, diskusikan bersama kelompokmu untuk merumuskan permasalahan yang akan diselidiki.</p>
+
+      <div class="question-block">
+        <span class="q-label">Tuliskan dua rumusan masalah berikut!</span>
+        <div class="step-row">
+          <span class="badge-number">1</span>
+          <div class="step-content">
+            <textarea class="answer-box small save-field" data-key="keg2_rumusan1" placeholder="Rumusan masalah 1..."></textarea>
+          </div>
+        </div>
+        <div class="step-row">
+          <span class="badge-number">2</span>
+          <div class="step-content">
+            <textarea class="answer-box small save-field" data-key="keg2_rumusan2" placeholder="Rumusan masalah 2..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-block" style="background: #fff8e1; border-color: var(--yellow-accent);">
+        <span class="q-label">💡 Tuliskan dugaan sementara berdasarkan rumusan masalah yang telah dibuat.</span>
+        <textarea class="answer-box save-field" data-key="keg2_dugaan" placeholder="Tulis dugaan sementara (hipotesis) kelompokmu..."></textarea>
+      </div>
+    </div>
+
+    <!-- ================= HALAMAN 6: KEGIATAN 3 DATA COLLECTION ================= -->
+    <div class="page-section">
+      <div class="section-title">📚 KEGIATAN 3 — DATA COLLECTION</div>
+      <h3 style="color: var(--dark-green); margin-bottom: 10px;">💡 Ayo Cari Informasi!</h3>
+      <p>Bukalah dan pelajarilah flipbook interaktif <strong>Mendel's World</strong> melalui tautan yang diberikan guru. Setelah mempelajari materi, lengkapi tabel berikut!</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 50px;">No.</th>
+              <th style="width: 200px;">Istilah</th>
+              <th>Pengertian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>Gen</strong></td>
+              <td><textarea class="save-field" data-key="tabel_gen" rows="2" placeholder="Tulis pengertian gen..."></textarea></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>Alel</strong></td>
+              <td><textarea class="save-field" data-key="tabel_alel" rows="2" placeholder="Tulis pengertian alel..."></textarea></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Kromosom</strong></td>
+              <td><textarea class="save-field" data-key="tabel_kromosom" rows="2" placeholder="Tulis pengertian kromosom..."></textarea></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>Persilangan Monohibrid</strong></td>
+              <td><textarea class="save-field" data-key="tabel_monohibrid" rows="2" placeholder="Tulis pengertian persilangan monohibrid..."></textarea></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>Persilangan Dihibrid</strong></td>
+              <td><textarea class="save-field" data-key="tabel_dihibrid" rows="2" placeholder="Tulis pengertian persilangan dihibrid..."></textarea></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="question-block">
+        <span class="q-label"><span class="q-number">1</span> Apa yang dimaksud dengan Hukum Mendel I?</span>
+        <textarea class="answer-box save-field" data-key="keg3_q1" placeholder="Tulis jawaban..."></textarea>
+      </div>
+
+      <div class="question-block">
+        <span class="q-label"><span class="q-number">2</span> Apa yang dimaksud dengan Hukum Mendel II?</span>
+        <textarea class="answer-box save-field" data-key="keg3_q2" placeholder="Tulis jawaban..."></textarea>
+      </div>
+    </div>
+
+    <!-- ================= HALAMAN 7: KEGIATAN 4 AKTIVITAS 1 MONOHIBRID ================= -->
+    <div class="page-section">
+      <div class="section-title orange">🧬 KEGIATAN 4 — DATA PROCESSING</div>
+      <div class="section-title" style="background: #8bc34a; font-size: 1.1rem;">AKTIVITAS 1. PERSILANGAN MONOHIBRID</div>
+
+      <div class="simulasi-info">
+        <h4>🔎 Ayo Pecahkan Masalah!</h4>
+        <p>Pada tanaman kacang ercis, sifat batang tinggi (<strong>T</strong>) dominan terhadap batang pendek (<strong>t</strong>). Dua tanaman heterozigot disilangkan dengan genotipe <strong>Tt × Tt</strong>.</p>
+      </div>
+
+      <div class="step-row">
+        <span class="badge-number">1</span>
+        <div class="step-content">
+          <label style="font-weight: 600;">Tuliskan genotipe kedua induk!</label>
+          <input type="text" class="answer-line save-field" data-key="mono_p" placeholder="P = ........................">
+        </div>
+      </div>
+
+      <div class="step-row">
+        <span class="badge-number">2</span>
+        <div class="step-content">
+          <label style="font-weight: 600;">Tentukan kemungkinan gamet dari masing-masing induk.</label>
+          <input type="text" class="answer-line save-field" data-key="mono_gamet1" placeholder="Gamet Induk 1 = ........................">
+          <input type="text" class="answer-line save-field" data-key="mono_gamet2" placeholder="Gamet Induk 2 = ........................">
+        </div>
+      </div>
+
+      <div class="step-row">
+        <span class="badge-number">3</span>
+        <div class="step-content">
+          <label style="font-weight: 600;">Tentukan kemungkinan gamet dari masing-masing induk.</label>
+          <div class="table-wrapper">
+            <table class="punnett-table" style="min-width: 260px;">
+              <thead>
+                <tr>
+                  <th style="background: #689f38;">Gamet</th>
+                  <th style="background: #689f38;">T</th>
+                  <th style="background: #689f38;">t</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 700; background: #e8f5e9;">T</td>
+                  <td><input type="text" class="save-field" data-key="punnett_mono_TT" placeholder="..."></td>
+                  <td><input type="text" class="save-field" data-key="punnett_mono_Tt" placeholder="..."></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 700; background: #e8f5e9;">t</td>
+                  <td><input type="text" class="save-field" data-key="punnett_mono_tT" placeholder="..."></td>
+                  <td><input type="text" class="save-field" data-key="punnett_mono_tt" placeholder="..."></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <span class="badge-number">4</span>
+        <div class="step-content">
+          <label style="font-weight: 600;">Tentukan hasil persilangan berdasarkan diagram Punnett.</label>
+          <div style="margin-top: 8px;">
+            <div class="identity-row">
+              <label style="min-width: 280px;">a. Jumlah keturunan dengan genotipe TT =</label>
+              <input type="text" class="save-field" data-key="mono_jumlah_TT" placeholder="......">
+            </div>
+            <div class="identity-row">
+              <label style="min-width: 280px;">b. Jumlah keturunan dengan genotipe Tt =</label>
+              <input type="text" class="save-field" data-key="mono_jumlah_Tt" placeholder="......">
+            </div>
+            <div class="identity-row">
+              <label style="min-width: 280px;">c. Jumlah keturunan dengan genotipe tt =</label>
+              <input type="text" class="save-field" data-key="mono_jumlah_tt" placeholder="......">
+            </div>
+            <div class="identity-row">
+              <label style="min-width: 280px;">d. Tentukan perbandingan genotipe keturunannya =</label>
+              <input type="text" class="save-field" data-key="mono_rasio_genotipe" placeholder="...... : ...... : ......">
+            </div>
+            <div class="identity-row">
+              <label style="min-width: 280px;">e. Tentukan perbandingan fenotipe keturunannya =</label>
+              <input type="text" class="save-field" data-key="mono_rasio_fenotipe" placeholder="...... : ......">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">7</div>
+    </div>
+
+    <!-- ================= HALAMAN 8-9: AKTIVITAS 2 DIHIBRID ================= -->
+    <div class="page-section">
+      <div class="section-title" style="background: #8bc34a; font-size: 1.1rem;">AKTIVITAS 2. PERSILANGAN DIHIBRID</div>
+
+      <h3 style="color: var(--dark-green); margin-bottom: 8px;">🔬 Ayo Lakukan Simulasi!</h3>
+      <p>Pada tanaman kacang ercis terdapat dua karakteristik biji, yaitu bentuk dan warna biji.</p>
+      <ul style="margin: 10px 0 10px 24px;">
+        <li>Biji bulat (<strong>B</strong>) dominan terhadap biji keriput (<strong>b</strong>).</li>
+        <li>Biji kuning (<strong>K</strong>) dominan terhadap biji hijau (<strong>k</strong>).</li>
+      </ul>
+      <p>Dua tanaman heterozigot untuk kedua sifat tersebut disilangkan dengan genotipe <strong>BbKk × BbKk</strong>. Melalui kegiatan ini, kelompokmu akan melakukan simulasi penggabungan alel menggunakan kancing berwarna untuk mengetahui kemungkinan genotipe dan fenotipe keturunannya.</p>
+
+      <div class="simulasi-info">
+        <h4>📋 Langkah Kerja!!</h4>
+        <ol style="padding-left: 20px;">
+          <li>Siapkan empat kantong kain berwarna gelap.</li>
+          <li>Masukkan 10 kancing merah (B) dan 10 kancing putih (b) ke dalam kantong pertama.</li>
+          <li>Masukkan 10 kancing hitam (K) dan 10 kancing hijau (k) ke dalam kantong kedua.</li>
+          <li>Masukkan 10 kancing merah (B) dan 10 kancing putih (b) ke dalam kantong ketiga.</li>
+          <li>Masukkan 10 kancing hitam (K) dan 10 kancing hijau (k) ke dalam kantong keempat.</li>
+          <li>Kantong pertama dan kedua mewakili pembentukan gamet induk pertama, sedangkan kantong ketiga dan keempat mewakili pembentukan gamet induk kedua.</li>
+          <li>Ambil masing-masing satu kancing dari keempat kantong secara acak tanpa melihat.</li>
+          <li>Gabungkan kancing dari kantong pertama dan kedua untuk membentuk gamet induk pertama.</li>
+          <li>Gabungkan kancing dari kantong ketiga dan keempat untuk membentuk gamet induk kedua.</li>
+          <li>Gabungkan kedua gamet untuk menentukan genotipe keturunan.</li>
+          <li>Tentukan fenotipe keturunan berdasarkan genotipe yang diperoleh.</li>
+          <li>Catat hasil pengamatan pada tabel yang tersedia.</li>
+          <li>Kembalikan seluruh kancing ke kantong masing-masing sebelum melakukan pengambilan berikutnya.</li>
+          <li>Ulangi kegiatan sebanyak 3 kali, kemudian catat hasil pengamatan pada tabel yang tersedia.</li>
+        </ol>
+      </div>
+
+      <div class="contoh-box">
+        <strong>📝 Contoh cara menentukan hasil:</strong><br>
+        Jika diperoleh gamet <strong>BK</strong> dari induk pertama dan <strong>bk</strong> dari induk kedua, maka genotipe keturunannya adalah <strong>BbKk</strong> dengan fenotipe biji bulat berwarna kuning.
+      </div>
+    </div>
+
+    <!-- ================= HALAMAN 9: TABEL HASIL PENGAMATAN ================= -->
+    <div class="page-section">
+      <h3 style="text-align: center; color: var(--dark-green); margin-bottom: 12px;">📊 Catat hasil simulasi kelompokmu pada tabel berikut!</h3>
+
+      <div style="text-align: center; margin-bottom: 10px;">
+        <span style="background: #8bc34a; color: white; padding: 8px 28px; border-radius: 30px; font-weight: 700; font-size: 1.1rem;">Tabel Hasil Pengamatan</span>
+      </div>
+
+      <div class="table-scroll-hint">← Geser tabel ke kanan jika tidak terlihat penuh di HP →</div>
+      <div class="table-wrapper">
+        <table style="min-width: 700px;">
+          <thead>
+            <tr>
+              <th style="width: 80px;">Percobaan</th>
+              <th>Gamet Induk 1</th>
+              <th>Gamet Induk 2</th>
+              <th>Genotipe Keturunan</th>
+              <th>Fenotipe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><input type="text" class="save-field" data-key="obs_g1_1"></td><td><input type="text" class="save-field" data-key="obs_g2_1"></td><td><input type="text" class="save-field" data-key="obs_gen_1"></td><td><input type="text" class="save-field" data-key="obs_fen_1"></td></tr>
+            <tr><td>2</td><td><input type="text" class="save-field" data-key="obs_g1_2"></td><td><input type="text" class="save-field" data-key="obs_g2_2"></td><td><input type="text" class="save-field" data-key="obs_gen_2"></td><td><input type="text" class="save-field" data-key="obs_fen_2"></td></tr>
+            <tr><td>3</td><td><input type="text" class="save-field" data-key="obs_g1_3"></td><td><input type="text" class="save-field" data-key="obs_g2_3"></td><td><input type="text" class="save-field" data-key="obs_gen_3"></td><td><input type="text" class="save-field" data-key="obs_fen_3"></td></tr>
+            <tr><td>4</td><td><input type="text" class="save-field" data-key="obs_g1_4"></td><td><input type="text" class="save-field" data-key="obs_g2_4"></td><td><input type="text" class="save-field" data-key="obs_gen_4"></td><td><input type="text" class="save-field" data-key="obs_fen_4"></td></tr>
+            <tr><td>5</td><td><input type="text" class="save-field" data-key="obs_g1_5"></td><td><input type="text" class="save-field" data-key="obs_g2_5"></td><td><input type="text" class="save-field" data-key="obs_gen_5"></td><td><input type="text" class="save-field" data-key="obs_fen_5"></td></tr>
+            <tr><td>6</td><td><input type="text" class="save-field" data-key="obs_g1_6"></td><td><input type="text" class="save-field" data-key="obs_g2_6"></td><td><input type="text" class="save-field" data-key="obs_gen_6"></td><td><input type="text" class="save-field" data-key="obs_fen_6"></td></tr>
+            <tr><td>7</td><td><input type="text" class="save-field" data-key="obs_g1_7"></td><td><input type="text" class="save-field" data-key="obs_g2_7"></td><td><input type="text" class="save-field" data-key="obs_gen_7"></td><td><input type="text" class="save-field" data-key="obs_fen_7"></td></tr>
+            <tr><td>8</td><td><input type="text" class="save-field" data-key="obs_g1_8"></td><td><input type="text" class="save-field" data-key="obs_g2_8"></td><td><input type="text" class="save-field" data-key="obs_gen_8"></td><td><input type="text" class="save-field" data-key="obs_fen_8"></td></tr>
+            <tr><td>9</td><td><input type="text" class="save-field" data-key="obs_g1_9"></td><td><input type="text" class="save-field" data-key="obs_g2_9"></td><td><input type="text" class="save-field" data-key="obs_gen_9"></td><td><input type="text" class="save-field" data-key="obs_fen_9"></td></tr>
+            <tr><td>10</td><td><input type="text" class="save-field" data-key="obs_g1_10"></td><td><input type="text" class="save-field" data-key="obs_g2_10"></td><td><input type="text" class="save-field" data-key="obs_gen_10"></td><td><input type="text" class="save-field" data-key="obs_fen_10"></td></tr>
+            <tr><td>11</td><td><input type="text" class="save-field" data-key="obs_g1_11"></td><td><input type="text" class="save-field" data-key="obs_g2_11"></td><td><input type="text" class="save-field" data-key="obs_gen_11"></td><td><input type="text" class="save-field" data-key="obs_fen_11"></td></tr>
+            <tr><td>12</td><td><input type="text" class="save-field" data-key="obs_g1_12"></td><td><input type="text" class="save-field" data-key="obs_g2_12"></td><td><input type="text" class="save-field" data-key="obs_gen_12"></td><td><input type="text" class="save-field" data-key="obs_fen_12"></td></tr>
+            <tr><td>13</td><td><input type="text" class="save-field" data-key="obs_g1_13"></td><td><input type="text" class="save-field" data-key="obs_g2_13"></td><td><input type="text" class="save-field" data-key="obs_gen_13"></td><td><input type="text" class="save-field" data-key="obs_fen_13"></td></tr>
+            <tr><td>14</td><td><input type="text" class="save-field" data-key="obs_g1_14"></td><td><input type="text" class="save-field" data-key="obs_g2_14"></td><td><input type="text" class="save-field" data-key="obs_gen_14"></td><td><input type="text" class="save-field" data-key="obs_fen_14"></td></tr>
+            <tr><td>15</td><td><input type="text" class="save-field" data-key="obs_g1_15"></td><td><input type="text" class="save-field" data-key="obs_g2_15"></td><td><input type="text" class="save-field" data-key="obs_gen_15"></td><td><input type="text" class="save-field" data-key="obs_fen_15"></td></tr>
+            <tr><td>16</td><td><input type="text" class="save-field" data-key="obs_g1_16"></td><td><input type="text" class="save-field" data-key="obs_g2_16"></td><td><input type="text" class="save-field" data-key="obs_gen_16"></td><td><input type="text" class="save-field" data-key="obs_fen_16"></td></tr>
+            <tr><td>17</td><td><input type="text" class="save-field" data-key="obs_g1_17"></td><td><input type="text" class="save-field" data-key="obs_g2_17"></td><td><input type="text" class="save-field" data-key="obs_gen_17"></td><td><input type="text" class="save-field" data-key="obs_fen_17"></td></tr>
+            <tr><td>18</td><td><input type="text" class="save-field" data-key="obs_g1_18"></td><td><input type="text" class="save-field" data-key="obs_g2_18"></td><td><input type="text" class="save-field" data-key="obs_gen_18"></td><td><input type="text" class="save-field" data-key="obs_fen_18"></td></tr>
+            <tr><td>19</td><td><input type="text" class="save-field" data-key="obs_g1_19"></td><td><input type="text" class="save-field" data-key="obs_g2_19"></td><td><input type="text" class="save-field" data-key="obs_gen_19"></td><td><input type="text" class="save-field" data-key="obs_fen_19"></td></tr>
+            <tr><td>20</td><td><input type="text" class="save-field" data-key="obs_g1_20"></td><td><input type="text" class="save-field" data-key="obs_g2_20"></td><td><input type="text" class="save-field" data-key="obs_gen_20"></td><td><input type="text" class="save-field" data-key="obs_fen_20"></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 style="margin: 18px 0 10px; color: var(--dark-green);">Rekapitulasi Hasil Pengamatan</h4>
+      <p>Setelah melakukan simulasi sebanyak 3 kali, kelompokmu menghitung jumlah masing-masing fenotipe.</p>
+
+      <div class="table-wrapper" style="max-width: 500px; margin: 12px auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 50px;">No.</th>
+              <th>Fenotipe Keturunan</th>
+              <th style="width: 90px;">Jumlah</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Biji bulat kuning</td><td><input type="text" class="save-field" data-key="rekap_bulat_kuning" placeholder="..."></td></tr>
+            <tr><td>2</td><td>Biji bulat hijau</td><td><input type="text" class="save-field" data-key="rekap_bulat_hijau" placeholder="..."></td></tr>
+            <tr><td>3</td><td>Biji keriput kuning</td><td><input type="text" class="save-field" data-key="rekap_keriput_kuning" placeholder="..."></td></tr>
+            <tr><td>4</td><td>Biji keriput hijau</td><td><input type="text" class="save-field" data-key="rekap_keriput_hijau" placeholder="..."></td></tr>
+            <tr style="background: #dcedc8; font-weight: 700;"><td colspan="2">Total</td><td>20</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="page-number">9</div>
+    </div>
+
+    <!-- ================= HALAMAN 10: DIAGRAM PUNNETT DIHIBRID ================= -->
+    <div class="page-section">
+      <div class="section-title">📊 Diagram Punnett Dihibrid</div>
+      <p>Berdasarkan persilangan <strong>BbKk × BbKk</strong>, tentukan empat kemungkinan gamet dari masing-masing induk.</p>
+
+      <div class="step-row">
+        <span class="badge-number">1</span>
+        <div class="step-content">
+          <label style="font-weight: 600;">Gamet induk 1:</label>
+          <input type="text" class="answer-line save-field" data-key="dihibrid_gamet1" placeholder="Tulis 4 gamet induk 1 (pisahkan dengan koma)...">
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="badge-number">2</span>
+        <div class="step-content">
+          <label style="font-weight: 600;">Gamet induk 2:</label>
+          <input type="text" class="answer-line save-field" data-key="dihibrid_gamet2" placeholder="Tulis 4 gamet induk 2 (pisahkan dengan koma)...">
+        </div>
+      </div>
+
+      <h4 style="margin: 16px 0 8px; color: var(--dark-green);">Lengkapi tabel Punnett berikut!</h4>
+
+      <div class="table-scroll-hint">← Geser tabel ke kanan jika tidak terlihat penuh di HP →</div>
+      <div class="table-wrapper">
+        <table class="punnett-table" style="min-width: 560px;">
+          <thead>
+            <tr>
+              <th style="background: #689f38;">×</th>
+              <th style="background: #7cb342;">BK</th>
+              <th style="background: #7cb342;">Bk</th>
+              <th style="background: #7cb342;">bK</th>
+              <th style="background: #7cb342;">bk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight: 700; background: #e8f5e9;">BK</td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_1"></td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_2"></td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_3"></td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_4"></td>
+            </tr>
+            <tr>
+              <td style="font-weight: 700; background: #e8f5e9;">Bk</td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_5"></td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_6"></td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_7"></td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_8"></td>
+            </tr>
+            <tr>
+              <td style="font-weight: 700; background: #e8f5e9;">bK</td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_9"></td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_10"></td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_11"></td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_12"></td>
+            </tr>
+            <tr>
+              <td style="font-weight: 700; background: #e8f5e9;">bk</td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_13"></td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_14"></td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_15"></td>
+              <td><input type="text" class="save-field" data-key="punnett_dihibrid_16"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="question-block">
+        <span class="q-label">Tentukan rasio fenotipe teoritis berdasarkan tabel Punnett! Jawab:</span>
+        <textarea class="answer-box save-field" data-key="dihibrid_rasio_teoritis" placeholder="Tuliskan rasio fenotipe teoritis..."></textarea>
+      </div>
+    </div>
+
+    <!-- ================= HALAMAN 11: KEGIATAN 5 VERIFICATION ================= -->
+    <div class="page-section">
+      <div class="section-title">✅ KEGIATAN 5 — VERIFICATION</div>
+      <h3 style="color: var(--dark-green); margin-bottom: 10px;">Ayo Buktikan Hasilnya!</h3>
+      <p>Diskusikan hasil kegiatan bersama anggota kelompokmu, kemudian jawablah pertanyaan berikut.</p>
+
+      <div class="question-block">
+        <span class="q-label"><span class="q-number">1</span> Apakah hipotesis awal kelompokmu terbukti berdasarkan hasil kegiatan?</span>
+        <textarea class="answer-box save-field" data-key="verif_q1" placeholder="Tulis jawaban..."></textarea>
+      </div>
+
+      <div class="question-block">
+        <span class="q-label"><span class="q-number">2</span> Apakah hasil simulasi dihibrid menggunakan kancing sama persis dengan hasil teoritis diagram Punnett? Mengapa?</span>
+        <textarea class="answer-box save-field" data-key="verif_q2" placeholder="Tulis jawaban..."></textarea>
+      </div>
+
+      <div class="question-block">
+        <span class="q-label"><span class="q-number">3</span> Apa perbedaan hasil persilangan monohibrid dan dihibrid?</span>
+        <textarea class="answer-box save-field" data-key="verif_q3" placeholder="Tulis jawaban..."></textarea>
+      </div>
+
+      <div class="question-block">
+        <span class="q-label"><span class="q-number">4</span> Bagaimana simulasi kancing berwarna menggambarkan prinsip Hukum Mendel II?</span>
+        <textarea class="answer-box save-field" data-key="verif_q4" placeholder="Tulis jawaban..."></textarea>
+      </div>
+    </div>
+
+    <!-- ================= HALAMAN 12: KESIMPULAN ================= -->
+    <div class="page-section">
+      <div class="section-title yellow">📝 Ayo Buat Kesimpulan!</div>
+      <p>Setelah menyelesaikan seluruh rangkaian kegiatan pembelajaran, mulai dari pengamatan, pencarian informasi, penyelesaian diagram Punnett, hingga simulasi persilangan menggunakan kancing berwarna, susunlah kesimpulan bersama kelompokmu mengenai pola pewarisan sifat berdasarkan Hukum Mendel I dan Hukum Mendel II.</p>
+      <p>Tuliskan hasil kesimpulan kelompokmu pada kolom berikut dengan menggunakan bahasa sendiri.</p>
+
+      <div class="kesimpulan-box">
+        <h4>📌 Kesimpulan Kelompok:</h4>
+        <textarea class="answer-box save-field" data-key="kesimpulan_kelompok" style="min-height: 160px;" placeholder="Tulis kesimpulan kelompokmu di sini..."></textarea>
+      </div>
+
+      <div class="section-title" style="background: #8bc34a; margin-top: 22px;">🗣️ Berbagi Hasil Diskusi</div>
+      <p>Perwakilan kelompok menyampaikan kesimpulan di depan kelas. Kelompok lain menyimak dan memberikan tanggapan terhadap hasil diskusi yang disampaikan.</p>
+    </div>
+
+  </div>
+
+  <!-- Script -->
+  <script>
+    // ============================================
+    // FITUR SIMPAN & BUKA ISIAN
+    // ============================================
+
+    const STORAGE_KEY = 'lkpd_mendel_digital_v1';
+
+    // Kumpulkan semua field yang bisa disimpan
+    function getAllFields() {
+      return document.querySelectorAll('.save-field');
+    }
+
+    // Simpan isian ke localStorage
+    function simpanIsian() {
+      const data = {};
+      getAllFields().forEach(field => {
+        const key = field.getAttribute('data-key');
+        if (key) {
+          data[key] = field.value;
+        }
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        showToast('✅ Isian berhasil disimpan di perangkat ini!');
+      } catch (e) {
+        showToast('⚠️ Gagal menyimpan. Penyimpanan browser mungkin penuh.');
+      }
+    }
+
+    // Buka isian dari localStorage
+    function bukaIsian() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) {
+          showToast('📭 Belum ada isian tersimpan di perangkat ini.');
+          return;
+        }
+
+        const data = JSON.parse(saved);
+        let count = 0;
+        getAllFields().forEach(field => {
+          const key = field.getAttribute('data-key');
+          if (key && data.hasOwnProperty(key)) {
+            field.value = data[key];
+            count++;
+          }
+        });
+
+        showToast(`📂 ${count} isian berhasil dibuka kembali!`);
+      } catch (e) {
+        showToast('⚠️ Gagal membuka isian. Data mungkin rusak.');
+      }
+    }
+
+    // Cetak / Simpan PDF
+    function cetakPDF() {
+      // Pastikan semua jawaban sudah terisi di elemen
+      // Browser akan mencetak nilai input/textarea saat ini
+      window.print();
+    }
+
+    // Toast notification
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // ============================================
+    // AUTO-SAVE SEMENTARA (opsional, saat mengetik)
+    // ============================================
+    let autoSaveTimeout;
+    document.addEventListener('input', function (e) {
+      if (e.target.classList.contains('save-field')) {
+        clearTimeout(autoSaveTimeout);
+        autoSaveTimeout = setTimeout(() => {
+          const data = {};
+          getAllFields().forEach(field => {
+            const key = field.getAttribute('data-key');
+            if (key) {
+              data[key] = field.value;
+            }
+          });
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          } catch (err) { /* silent */ }
+        }, 1500);
+      }
+    });
+
+    // ============================================
+    // LOAD OTOMATIS SAAT HALAMAN DIBUKA
+    // ============================================
+    window.addEventListener('DOMContentLoaded', function () {
+      // Coba muat otomatis
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const data = JSON.parse(saved);
+          getAllFields().forEach(field => {
+            const key = field.getAttribute('data-key');
+            if (key && data.hasOwnProperty(key)) {
+              field.value = data[key];
+            }
+          });
+        }
+      } catch (e) { /* silent */ }
+    });
+
+    // ============================================
+    // FILE INPUT UNTUK BUKA ISIAN DARI FILE JSON
+    // ============================================
+    // Tambahan: dukungan buka dari file JSON
+    document.getElementById('fileInput').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const data = JSON.parse(ev.target.result);
+          let count = 0;
+          getAllFields().forEach(field => {
+            const key = field.getAttribute('data-key');
+            if (key && data.hasOwnProperty(key)) {
+              field.value = data[key];
+              count++;
+            }
+          });
+          showToast(`📂 ${count} isian berhasil dimuat dari file!`);
+        } catch (err) {
+          showToast('⚠️ File tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = ''; // reset
+    });
+
+    // ============================================
+    // FITUR EKSPOR KE JSON (tombol tambahan via keyboard shortcut)
+    // ============================================
+    // Ctrl+S untuk simpan, Ctrl+O untuk buka
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        simpanIsian();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'o') {
+        e.preventDefault();
+        // Trigger file input
+        document.getElementById('fileInput').click();
+      }
+    });
+
+    // ============================================
+    // Pastikan textarea dalam tabel tidak terlalu kecil
+    // ============================================
+    window.addEventListener('load', function () {
+      document.querySelectorAll('table textarea').forEach(ta => {
+        ta.style.minHeight = '36px';
+        ta.style.width = '100%';
+      });
+    });
+  </script>
 </body>
 </html>
